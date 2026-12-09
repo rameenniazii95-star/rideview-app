@@ -54,7 +54,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--sig)}
 .orbit button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff}
 @media(max-width:600px){.orbit{aspect-ratio:auto;background:none;display:flex;flex-wrap:wrap;gap:8px}.orbit svg,.orbit .core{display:none}.orbit button{position:static;transform:none}}
 .gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:10px}
-.gov div{padding-top:12px;border-top:2px solid var(--ink)}
+.gov div{padding-top:12px}
 .gov svg{width:44px;height:44px;color:var(--hud)}
 .gov h4{font:700 19px "Saira Semi Condensed",sans-serif;margin:8px 0 6px}
 .gov p{font-size:15.5px}
@@ -69,8 +69,8 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--sig)}
 .rules svg{width:64px;height:64px}
 .rules h4{font:700 21px "Saira Semi Condensed",sans-serif;margin:2px 0 6px}
 .rules p{margin:0;font-size:15.5px}
-details{border-top:1px solid var(--line);padding:4px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
+details{padding:4px 0}
+
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 18px "Saira Semi Condensed",sans-serif}
 details p{margin:0 0 12px}
 .close{font-size:18px;border-left:4px solid var(--sig);padding-left:16px}
@@ -82,8 +82,10 @@ details p{margin:0 0 12px}
 .ride{position:fixed;inset:0;z-index:20;pointer-events:none;visibility:hidden;background:#05080a;overflow:hidden}
 .ride svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
 table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 6px}
-th{text-align:left;font:700 16px "Saira Semi Condensed",sans-serif;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+th{text-align:left;font:700 16px "Saira Semi Condensed",sans-serif;padding:8px 12px 6px 0}
+td{padding:9px 12px 9px 0;vertical-align:top}
+tbody tr:nth-child(odd) td{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+td:first-child{padding-left:12px;border-radius:8px 0 0 8px}td:last-child{border-radius:0 8px 8px 0}th:first-child{padding-left:12px}
 td:first-child{font-weight:600}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:8px 0 0;padding:0;list-style:none;counter-reset:f}
 .flow li{position:relative;background:var(--panel);border-radius:14px;padding:16px 16px 16px 58px;font-size:15.5px}
@@ -113,7 +115,7 @@ td:first-child{font-weight:600}
 .road h4{font:700 19px "Saira Semi Condensed",sans-serif;margin:0 0 6px}.road p{font-size:15.5px;margin:0}
 .road small{display:block;color:var(--sig);font-weight:600;margin-bottom:4px}
 @media(max-width:700px){.road{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:600;font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:600;font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -368,7 +370,7 @@ td:first-child{font-weight:600}
 
 <div class="pager"><button id="prev">Previous part</button><button id="next">Next part</button></div>
 </div></main>
-<footer class="band" style="padding-top:0"><div class="wrap" style="color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px">RideView is a design concept.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap" style="color:var(--mute);font-size:14px;padding-top:18px">RideView is a design concept.</div></footer>
 
 <script>
 {
