@@ -47,10 +47,10 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--sig)}
 .picks button[aria-pressed=true]{background:var(--hud);border-color:var(--hud);color:var(--panel)}
 .detail{margin-top:14px;padding:16px 18px;background:var(--panel);border-radius:14px;border-left:4px solid var(--hud)}
 .detail p{margin:0}
-.orbit{position:relative;aspect-ratio:1/0.82;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hud) 16%,transparent) 0 18%,transparent 18.5%),var(--panel);border-radius:18px}
+.orbit{position:relative;aspect-ratio:1/0.95;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hud) 16%,transparent) 0 18%,transparent 18.5%),var(--panel);border-radius:18px}
 .orbit svg{position:absolute;inset:0;width:100%;height:100%}
 .orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 18px "Saira Semi Condensed",sans-serif;color:var(--hud);text-align:center}
-.orbit button{position:absolute;transform:translate(-50%,-50%);background:var(--bg);font-size:14px;padding:0 14px;white-space:nowrap}
+.orbit button{position:absolute;transform:translate(-50%,-50%);background:var(--bg);font-size:13.5px;padding:0 11px;white-space:nowrap}
 .orbit button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff}
 @media(max-width:600px){.orbit{aspect-ratio:auto;background:none;display:flex;flex-wrap:wrap;gap:8px}.orbit svg,.orbit .core{display:none}.orbit button{position:static;transform:none}}
 .gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:10px}
@@ -92,7 +92,11 @@ td:first-child{font-weight:600}
 .flow li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--hud);color:var(--panel);font:700 18px/32px "Saira Semi Condensed",sans-serif;text-align:center}
 .pm{position:relative;aspect-ratio:1.5/1;background:var(--panel);border-radius:18px;margin-top:10px}
 .pm .ax{position:absolute;font-size:13px;color:var(--mute)}
-.pm .q{position:absolute;inset:8% 6% 12% 10%;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.pm .q{position:absolute;inset:8% 6% 12% 10%;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.pm .goal{position:absolute;left:10%;top:8%;width:30%;height:34%;border-radius:0 0 14px 0;background:color-mix(in srgb,var(--hud) 16%,transparent)}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:0 0 34px;padding:22px;border-radius:18px;background:var(--panel)}
+.brief h4{font:700 19px "Saira Semi Condensed",sans-serif;margin:0 0 6px;color:var(--hud)}.brief p{font-size:15.5px;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:8px}.two h4{font:700 19px "Saira Semi Condensed",sans-serif;margin:0 0 8px}.two ul{margin:0;padding-left:20px}.two li{margin-bottom:10px;font-size:15.5px}
 .pm span.d{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:1.5px solid var(--hud);border-radius:999px;padding:3px 10px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .pm .ql{position:absolute;font-size:12.5px;color:var(--mute);font-style:italic}
 @media(max-width:600px){.pm{aspect-ratio:1/1.05}.pm span.d{font-size:12px;padding:2px 7px;white-space:normal;max-width:110px;text-align:center}}
@@ -167,16 +171,24 @@ td:first-child{font-weight:600}
 <main class="band"><div class="wrap">
 
 <section class="part" id="observe" data-t="1. Observe">
+ <div class="brief"><div><h4>The problem</h4><p>Riders glance down at phones for directions. A heads-up display in the helmet could fix that glance, but today nothing says what a HUD can show, whether attaching one weakens the helmet, or who gets to see the location data from a crash alert. The companies selling these products decide for themselves.</p></div><div><h4>My judgment</h4><p>Helmet HUDs should be <b>allowed, but only if they are limited, tested and private</b>. Responsibility should move from the rider, who has the least information and the most pressure, to the people building the devices, who can design the risk out.</p></div><div><h4>Why not the alternatives</h4><p>Leaving it to companies leaves the real risks unmanaged. Banning clip-ons would push riders back to their phones, the exact danger HUDs are meant to solve.</p></div></div>
  <h2>1. Observe an artifact or technology</h2>
  <h3 style="margin-top:0">A. What is it?</h3>
  <p>RideView is my design concept for a heads-up display (HUD) that clips onto a motorcycle or scooter rider's existing helmet. It shows turn-by-turn directions, speed warnings and crash alerts in the rider's line of sight, so they never have to look down at a phone. RideView has not been built or sold.</p>
  <p>Because it attaches to helmets made by other companies, RideView sits between two sets of rules: helmet safety standards and consumer electronics rules. That position is why it needs a policy.</p>
+ <p>Working on this project changed how I think about it. A device like RideView should not be treated as a fun gadget. It should be treated as safety equipment. Right now, though, the only thing really governing it is competition between the companies that sell these products.</p>
+<h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">How it works</h4>
+ <p>RideView is a small tapered pod, about 85 × 35 × 14 mm. It snaps magnetically onto a base plate glued to the brow of the helmet the rider already owns, so no new helmet is needed and the helmet is not permanently changed. The pod connects to the rider&#39;s phone over Bluetooth. The phone supplies the route and the speed limit, the ESP32 chip decides what to show, and the sensors feed it safety signals. Because one chip controls everything the rider sees and hears, a rule about what the display may show can be built directly into the device.</p>
+<h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">What it does</h4>
+ <div class="gov"><div><h4>Turn arrow and distance</h4><p>The next turn and how far away it is, so the rider never glances at the phone.</p></div><div><h4>Speed-limit warning</h4><p>A warning when the rider goes over the speed limit.</p></div><div><h4>Crash alert</h4><p>Crash detection that sends an emergency alert with the rider&#39;s location.</p></div><div><h4>Rear warning</h4><p>A warning when a vehicle gets too close behind.</p></div><div><h4>Calls and music</h4><p>Audio through a bone-conduction speaker, with a microphone for calls.</p></div><div><h4>Helmet climate</h4><p>The temperature and humidity inside the helmet.</p></div></div>
  <h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:22px 0 4px">RideView at a glance</h4>
  <table><tbody>
  <tr><td>What it is</td><td>A heads-up display that clips onto a rider&#39;s existing motorcycle or scooter helmet</td></tr>
- <tr><td>What it shows</td><td>Turn-by-turn directions, speed and speed-limit warnings, and crash alerts</td></tr>
+ <tr><td>What it shows</td><td>Turn-by-turn directions, speed and speed-limit warnings, crash alerts and a rear warning</td></tr>
+ <tr><td>Size and fit</td><td>A pod about 85 × 35 × 14 mm on a magnetic mount, glued to the brow of any helmet</td></tr>
  <tr><td>Where it shows it</td><td>In the rider&#39;s line of sight, so they never look down at a phone</td></tr>
- <tr><td>How it works</td><td>An ESP32 microcontroller drives the display; sensors detect crashes, light and whether the helmet is worn; Bluetooth Low Energy links it to the rider&#39;s phone, where a navigation SDK supplies routes and speed limits</td></tr>
+ <tr><td>How it works</td><td>An ESP32 microcontroller drives a small OLED display; sensors detect crashes, vehicles close behind, light, helmet climate and whether the helmet is worn; Bluetooth Low Energy links it to the rider&#39;s phone, where a navigation SDK supplies routes and speed limits</td></tr>
+ <tr><td>Who it is for</td><td>Everyday commuters, kept cheap enough that price does not decide who rides safely</td></tr>
  <tr><td>Who makes the helmet</td><td>Other companies: RideView attaches to helmets it did not make</td></tr>
  <tr><td>Status</td><td>A design concept; not built or sold</td></tr>
  <tr><td>Closest real product</td><td>The Tilsberk Head-Up Display from Digades, which runs on Sygic&#39;s Mobile SDK</td></tr>
@@ -206,7 +218,7 @@ td:first-child{font-weight:600}
  <div class="split" style="margin-top:30px">
   <div>
    <h3 style="margin-top:0">B. Connect artifacts and technologies</h3>
-   <p>RideView is the <b>artifact</b>: a designed thing adapted to one human goal, riding without looking down at a phone. Bluetooth LE, GPS, motion sensing and digital maps are the <b>technologies</b>, the knowledge and capacity it puts to work. Keeping the two apart matters for the policy, which governs the artifact in rule 1 (what the display shows) and the technology in rule 3 (the location data it produces).</p>
+   <p>RideView is one device, but it is really several technologies stacked together, and each one raises its own policy question. RideView is the <b>artifact</b>: a designed thing adapted to one human goal, riding without looking down at a phone. Bluetooth LE, GPS, motion sensing and digital maps are the <b>technologies</b>, the knowledge and capacity it puts to work. Keeping the two apart matters for the policy, which governs the artifact in rule 1 (what the display shows) and the technology in rule 3 (the location data it produces).</p>
    <ul class="picks" id="techList"></ul>
    <div class="detail" id="techDetail" aria-live="polite"></div>
   </div>
@@ -234,9 +246,19 @@ td:first-child{font-weight:600}
    </svg>
   </div>
  </div>
+ <p>The mount is the part that matters most for policy. A helmet is certified as one tested object. The moment something is glued to the shell, the rider is wearing a combination nobody has tested.</p>
  <h3>Related artifacts built on the same technologies</h3>
- <p>The closest real product is the Tilsberk Head-Up Display from the German company Digades. It is a wireless display that attaches to a motorcycle or scooter helmet and runs on Sygic's Mobile SDK, almost the same design as RideView. BMW's ConnectedRide Smartglasses and car windshield HUDs use the same idea of putting digital information over the real world.</p>
- <p>Other international products already on the market use the same technologies. EyeLights&#39; EyeRide is a clip-on HUD for any helmet, the closest competitor in that form. Shoei&#39;s GT-Air 3 Smart builds an EyeLights display into the helmet&#39;s visor, and Sena sells smart helmets with a built-in intercom.</p>
+ <p>The same technologies already appear in products on the market. Each one puts digital information over the rider&#39;s view of the road, or adds electronics to the helmet.</p>
+ <table class="stack"><thead><tr><th>Artifact</th><th>What it is</th><th>What it shares with RideView</th></tr></thead><tbody>
+ <tr><td>Tilsberk Head-Up Display (Digades, Germany)</td><td>A wireless display that attaches to a motorcycle or scooter helmet and runs on Sygic&#39;s Mobile SDK</td><td>Almost the same design: a clip-on display fed by a navigation platform</td></tr>
+ <tr><td>EyeLights EyeRide</td><td>A clip-on HUD for any helmet, attached with an adhesive clip</td><td>RideView&#39;s closest competitor in form</td></tr>
+ <tr><td>Shoei GT-Air 3 Smart</td><td>A helmet with an EyeLights display built into the visor</td><td>The same display idea, sold as one product with the helmet</td></tr>
+ <tr><td>BMW ConnectedRide Smartglasses</td><td>Glasses that put ride information in the rider&#39;s view</td><td>A heads-up display for riders, worn on the face instead of the helmet</td></tr>
+ <tr><td>Sena smart helmets</td><td>Helmets with a built-in intercom</td><td>Bluetooth audio and electronics inside the helmet</td></tr>
+ <tr><td>Livall smart helmets</td><td>Helmets with fall detection that text the rider&#39;s location to emergency contacts</td><td>Motion sensing and crash alerts</td></tr>
+ <tr><td>Skully AR-1</td><td>A crowdfunded augmented-reality helmet with a HUD and rear camera, which failed in 2016</td><td>A full HUD helmet, and a warning about what happens to buyers when a maker fails</td></tr>
+ <tr><td>Car windshield HUDs</td><td>Displays that project driving information onto the windshield</td><td>The same idea of putting digital information over the real world</td></tr>
+ </tbody></table>
  <p>Recombining existing technologies into a new artifact changes who holds power, much as the alphabet turned the oral Iliad into a <b>Homeric text</b> and widened who could preserve and reinterpret it. With a HUD, the question becomes who decides what a rider sees: the maker, the platforms or the rider. The helmet is also the rider&#39;s <b>panoply</b>. The hoplite&#39;s gear and the phalanx foregrounded discipline, restraint and the common good, and adding a display changes what the helmet foregrounds. Safe riding needs restraint in what is shown, for everyone on the road.</p>
 </section>
 
@@ -245,26 +267,63 @@ td:first-child{font-weight:600}
  <div class="split">
   <div>
    <h3 style="margin-top:0">A. Stakeholders</h3>
-   <p>Seven groups have a stake in how helmet HUDs are made and used. Riders, HUD makers, helmet makers and platforms are <b>direct stakeholders</b> who build or use the device. Other road users are <b>indirect stakeholders</b>: they carry the risk of a distracted rider but have no say in how HUDs are designed. Each group hires the same device for a different <b>job</b>, which is why one rule cannot please all of them, and the <b>value tensions</b> are clear: riders gain convenience but carry the risk, insurers profit from data riders may want kept private, and helmet makers want control while startups need an open market.</p>
+   <p>The person who buys a HUD is not the only one who has to live with it. Eleven groups have a stake in how helmet HUDs are made and used: they use it, build it, govern it, depend on it, oppose it, or are affected by it. Riders, delivery riders, HUD makers, helmet makers and platforms are <b>direct stakeholders</b> who build or use the device. Passengers, other road users, families, regulators, insurers and safety advocates are <b>indirect stakeholders</b>. Riders and companies make the decisions, but passengers and other road users carry much of the risk with no say in how HUDs are designed. Each group hires the same device for a different <b>job</b>, which is why one rule cannot please all of them, and the <b>value tensions</b> are clear: riders gain convenience but carry the risk, insurers profit from data riders may want kept private, and helmet makers want control while startups need an open market.</p>
    <div class="detail" id="shDetail" aria-live="polite"></div>
   </div>
   <div class="orbit" id="orbit"><svg aria-hidden="true" id="orbitLines"></svg><div class="core">RideView<br>and helmet HUDs</div></div>
  </div>
  <p><b>Lived experience</b> is part of why no one group can write the rule. Riders and other road users know the risk in a way designers do not, engineers know the display, and NHTSA holds the authority. As with the curb ramp, the knowledge and the power sit with different people. Without limits, HUDs also invite <b>emergent bias</b>: as they spread, they can add far more than riding needs.</p>
+<h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">What each group values, and the situation it is in</h4>
+ <table class="stack"><thead><tr><th>Stakeholder</th><th>Relationship</th><th>What they value</th><th>Constraints and incentives</th></tr></thead><tbody>
+<tr><td>Riders and commuters</td><td>Use it</td><td>Getting there safely and cheaply, without holding a phone</td><td>Price; BMW tells them they alone are responsible for legal use</td></tr>
+<tr><td>Delivery and ride-hailing riders</td><td>Depend on it</td><td>Speed, navigation, income</td><td>Paid per trip, so constantly pressured to check the phone</td></tr>
+<tr><td>Passengers</td><td>Affected</td><td>Their own safety</td><td>No say in what the rider wears or looks at</td></tr>
+<tr><td>Other road users</td><td>Affected</td><td>Not getting hit</td><td>Bear the cost of a distracted rider, with no say in design</td></tr>
+<tr><td>Families and emergency contacts</td><td>Depend on crash alerts</td><td>Finding out fast after a crash</td><td>A false alarm causes panic, and no rule sets alert accuracy</td></tr>
+<tr><td>HUD makers</td><td>Build it</td><td>Sales, reputation, getting to market first</td><td>No rule sets a safety bar; startups cannot afford compliance like large firms</td></tr>
+<tr><td>Helmet makers</td><td>Build helmets and approve accessories</td><td>Keeping their certification meaningful</td><td>In the U.S. they certify themselves; in Europe they decide which accessories are approved</td></tr>
+<tr><td>Platforms</td><td>Govern by contract</td><td>Control over their maps and brand</td><td>Their terms decide what navigation data a HUD can show and store</td></tr>
+<tr><td>Regulators</td><td>Govern it</td><td>Order, compliance, fewer deaths</td><td>NHTSA relies on self-certification, police cannot see a display, and the FTC acts after harm</td></tr>
+<tr><td>Insurers and data buyers</td><td>Depend on its data</td><td>Pricing on where, when and how people ride</td><td>No comprehensive U.S. privacy law limits them</td></tr>
+<tr><td>Safety advocates and critics</td><td>Oppose or question it</td><td>Fewer distractions, real evidence</td><td>The best evidence so far comes from a simulator, not real roads</td></tr>
+</tbody></table>
+ <p>The critics matter most here, because they show what a design gets wrong. Road-safety advocates ask whether putting a screen in the rider&#39;s eye line adds distraction instead of removing it. Helmet makers ask whether attaching a pod to a certified shell makes it weaker. Both questions shaped the policy: rule 1 limits what the display shows, and rule 2 tests the helmet and the device together. Recruiting critics like these reveals what they value, what they fear losing and what a design misunderstood.</p>
+ <p>Each group&#39;s <b>purpose</b> also depends on its <b>situational influences</b>: the cues it gets from others, the choices available and the incentives it faces. It is easy to call riders who check their phones careless, but blaming the rider alone is the fundamental attribution error. Think of a delivery rider paid per trip, following a route they have never taken: the situation practically guarantees a glance at the phone. And if a HUD shows texts while moving, reading them becomes one more available choice. A HUD changes the situation, which is why the policy targets the device and not only the rider.</p>
  <h3>B. Structure of governance</h3>
  <p>RideView is not on the market yet, so this section looks at how the helmet HUDs already sold are governed today: the Tilsberk Head-Up Display from Digades, BMW&#39;s ConnectedRide Smartglasses, the NUVIZ HUD that Schuberth offered with its own helmet mount, and international products such as EyeLights&#39; EyeRide, the Shoei GT-Air 3 Smart and Sena&#39;s smart helmets. RideView would fall under the same rules. No single rule governs these products. They fall between several systems, and none was designed for a helmet display.</p>
- <div class="gov">
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 30C8 16 16 8 26 8s16 8 16 18v6H26l-4 6H10z"/><path d="M26 18h14"/></svg>
-   <h4>Helmet safety</h4><p>NHTSA does not certify equipment; manufacturers certify their own products, and FMVSS No. 218 covers new helmets, not add-ons. A rider who attaches an aftermarket device, such as a clip-on Tilsberk display, is not breaking federal rules. Washington requires a DOT-certified helmet, but no one tests that helmet with a HUD attached.</p></div>
-  <div><svg viewBox="0 0 48 48" fill="currentColor"><g id="st5"><path d="M24 4l1.6 3.4 3.7.4-2.7 2.5.7 3.7L24 12.2l-3.3 1.8.7-3.7-2.7-2.5 3.7-.4z"/></g><use href="#st5" transform="rotate(72 24 24)"/><use href="#st5" transform="rotate(144 24 24)"/><use href="#st5" transform="rotate(216 24 24)"/><use href="#st5" transform="rotate(288 24 24)"/></svg>
-   <h4>Europe is different</h4><p>Under UN Regulation 22.06, accessories must be approved as a specific or a universal accessory. A HUD sold with one maker&#39;s helmet mount, like Schuberth&#39;s NUVIZ, fits the specific route; a clip-on for any helmet, like Tilsberk, needs the universal route. The helmet communication industry lobbied the UN working party to create the aftermarket route. ECE 22.06 is used in Europe and about 60 other countries. Shoei&#39;s GT-Air 3 Smart is certified together with its display, and Sena certifies its electronics together with the shell, while the clip-on EyeRide passed radio certification only, leaving whether the helmet is still safe to the rider.</p></div>
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg>
-   <h4>Distraction</h4><p>No law limits what a HUD can show, so each maker decides for its own product. BMW tells buyers they alone are responsible for using its smartglasses legally.</p></div>
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0116 0v6"/><circle cx="24" cy="32" r="3" fill="currentColor"/></svg>
-   <h4>Privacy and platforms</h4><p>The U.S. has no comprehensive privacy law. The FTC acts after harm occurs; its first ban on using and selling sensitive location data came in January 2024. Tilsberk runs on Sygic&#39;s Mobile SDK, so the navigation platform&#39;s terms of service set private rules for it.</p></div>
+ <p>In practice, the companies already selling helmet HUDs are the ones governing them. Each answers three questions for itself: is the helmet still safe with the device on it, does the device distract the rider, and what happens to the rider&#39;s data? Their answers have become the market&#39;s unofficial standards.</p>
+ <h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">How the competitors govern through their design choices</h4>
+ <table class="stack"><thead><tr><th>Product</th><th>The safety choice it makes</th><th>What that shows about governance</th></tr></thead><tbody>
+ <tr><td>Shoei GT-Air 3 Smart, with an EyeLights display (about $1,500)</td><td>The helmet and display are certified to DOT and ECE 22.06 together</td><td>Safety is proven, but only at about twice the price of the regular helmet</td></tr>
+ <tr><td>EyeLights EyeRide (about €399 to €499)</td><td>Sticks on with an adhesive clip; the display passed radio certification for the U.S., Canada and Europe</td><td>Radio rules are covered, but whether the helmet is still safe is left to the rider</td></tr>
+ <tr><td>Tilsberk Head-Up Display (Digades)</td><td>A clip-on that runs on Sygic&#39;s Mobile SDK; in the U.S., attaching it breaks no federal rule</td><td>No one tests the helmet with it attached, and the platform&#39;s terms set private rules</td></tr>
+ <tr><td>BMW ConnectedRide Smartglasses</td><td>Tells buyers they alone are responsible for using the glasses legally</td><td>The duty is pushed onto the rider</td></tr>
+ <tr><td>Schuberth with the NUVIZ HUD</td><td>Offered the HUD with Schuberth&#39;s own helmet mount</td><td>A helmet maker controls the accessory through a partnership</td></tr>
+ <tr><td>Sena smart helmets</td><td>Electronics certified together with the shell under ECE 22.06</td><td>Big brands meet the accessory rule by selling the whole helmet</td></tr>
+ <tr><td>Livall smart helmets</td><td>Texts the rider&#39;s GPS location to emergency contacts within 90 seconds of a detected fall</td><td>Crash detection is already normal, with no rules on accuracy or false alarms</td></tr>
+ <tr><td>Skully AR-1 ($1,500, failed)</td><td>Promised a HUD and a rear camera, then went bankrupt in 2016</td><td>About 3,000 people who pre-ordered were left with no helmet and little chance of a refund; nothing protected them</td></tr>
+ </tbody></table>
+ <div class="split" style="margin-top:22px;align-items:center">
+  <div class="pm" role="img" aria-label="Competitor map: price against how much safety is proven. Shoei and Sena are expensive and proven; EyeRide, Livall and RideView are cheaper with little proven; Skully was expensive with nothing proven. The affordable and proven corner is empty.">
+   <div class="q"></div><div class="goal"></div>
+   <span class="ql" style="left:12%;top:10%">Affordable and proven: empty today</span>
+   <span class="d" style="left:84%;top:16%">Shoei</span><span class="d" style="left:68%;top:28%">Sena</span><span class="d" style="left:56%;top:58%">EyeRide</span><span class="d" style="left:40%;top:72%">Livall</span><span class="d" style="left:20%;top:80%;border-color:var(--sig)">RideView</span><span class="d" style="left:84%;top:80%">Skully</span>
+   <span class="ax" style="left:10%;bottom:3%">Lower price</span><span class="ax" style="right:6%;bottom:3%">Higher price</span><span class="ax" style="left:1%;top:8%;writing-mode:vertical-rl;transform:rotate(180deg)">More safety proven</span>
+  </div>
+  <div><h4 style="font:700 19px 'Saira Semi Condensed',sans-serif;margin:0 0 6px">The pattern</h4><p>Real safety assurance only exists at the top of the market, where a helmet maker certifies its own all-in-one product. Clip-ons like EyeRide and RideView fall into a gap: their radios get tested, but nobody tests the helmet once the pod is attached. Nothing sits in the affordable and proven corner today, and the policy in section 4 is meant to pull affordable clip-ons like RideView up into it.</p><p class="note" style="font-size:13.5px;color:var(--mute);margin-top:8px">Positions are approximate, from each product&#39;s price and what it has certified.</p></div>
  </div>
- <p>Much of this governance is private. BMW&#39;s responsibility notice and Sygic&#39;s terms of service are <b>policy as an artifact</b>, designed documents that govern riders even though no public body wrote them, which also means they can be redesigned. They carry the <b>authority</b> of contract, while NHTSA, the FCC, the FTC and Washington law carry the authority of government. When private terms change, riders get no <b>due process</b>: no notice and no chance to be heard.</p>
- <p>Because no law limits what a HUD can show, the engineers who design the display hold the <b>discretion</b>, and their code&#39;s first canon is to hold public safety paramount. Working as an employer&#39;s agent does not justify showing texts to a moving rider. Blaming careless riders also ignores the <b>situation</b>: if a HUD shows texts while moving, reading them becomes an available choice, and blaming the rider alone is the fundamental attribution error.</p>
+ <h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">The formal rules that do exist, and who holds each</h4>
+ <table class="stack"><thead><tr><th>Area</th><th>Rule or practice</th><th>Who holds the power</th><th>What it leaves out</th></tr></thead><tbody>
+ <tr><td>Helmet safety in the U.S.</td><td>FMVSS No. 218 covers new helmets; Washington requires a DOT-certified helmet</td><td>NHTSA sets the standard but does not certify equipment; manufacturers certify their own products</td><td>Add-ons: a rider who attaches an aftermarket device is not breaking federal rules, and no one tests the helmet with a HUD attached</td></tr>
+ <tr><td>Helmet safety in Europe and about 60 other countries</td><td>UN Regulation 22.06: accessories are approved as a specific accessory for one helmet model or as a universal accessory; changing a helmet in a way that affects how it was tested voids its approval</td><td>The UN working party and helmet makers; the helmet communication industry lobbied in 2020 and 2021 to create the aftermarket route</td><td>Clip-ons sold outside the approved routes</td></tr>
+ <tr><td>Radio</td><td>Equipment authorization for wireless devices</td><td>The FCC</td><td>Interference only, not rider safety</td></tr>
+ <tr><td>Software</td><td>Navigation SDK terms: Google lets developers change the navigation interface only if it does not distract the driver or hide important information, restricts use in embedded devices without permission, and does not allow storing road names or speed limits beyond the session</td><td>Platforms, through the authority of contract</td><td>Only devices built on that platform; riders have no say in the terms</td></tr>
+ <tr><td>Distraction</td><td>No law limits what a HUD can show</td><td>Each maker, for its own product</td><td>Everything a display might show while moving</td></tr>
+ <tr><td>Data</td><td>No comprehensive U.S. privacy law; the FTC&#39;s first ban on using and selling sensitive location data came in January 2024; usage-based insurance already prices on driving data</td><td>The FTC, after harm occurs, and a patchwork of state laws</td><td>Crash-alert accuracy and what happens to location data</td></tr>
+ </tbody></table>
+ <p>So who actually has power? Helmet makers control crash safety, platforms control what the display can show, the FCC controls the radio, and the FTC steps in only after harm. A private company&#39;s contract is the strictest distraction rule a device like RideView has to follow. For a clip-on device, nobody is in charge of distraction, crash-alert accuracy or location data, so the responsibility falls on the rider.</p>
+ <p>Much of this governance is private. BMW&#39;s responsibility notice and Sygic&#39;s terms of service are <b>policy as an artifact</b>, designed documents that govern riders even though no public body wrote them, which also means they can be redesigned. They carry the <b>authority</b> of contract, a form of user governance whose <b>legitimacy</b> comes only from the buyer clicking agree, while NHTSA, the FCC, the FTC and Washington law carry the authority of government. When private terms change, riders get no <b>due process</b>: no notice and no chance to be heard.</p>
+ <p>Because no law limits what a HUD can show, the engineers who design the display hold the <b>discretion</b>, and their code&#39;s first canon is to hold public safety paramount. Working as an employer&#39;s agent does not justify showing texts to a moving rider.</p>
  <h3>RACI today for HUDs on the market: who answers for what the rider sees?</h3>
  <table class="stack"><thead><tr><th>Decision</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th></tr></thead><tbody>
  <tr><td>What the HUD shows while moving</td><td>HUD maker</td><td>No one; no law limits what a HUD can show</td><td>Platforms, through their terms</td><td>Rider: BMW tells buyers they alone are responsible</td></tr>
@@ -292,6 +351,19 @@ td:first-child{font-weight:600}
    <p class="note">Dangerously long glances, smartphone = 100. From one simulator study, not real roads.</p>
   </div>
  </div>
+ <p>My honest prediction is that cheap clip-on HUDs will reach riders before any rule written for them does. Three things are pushing HUDs forward, and three are holding policy back.</p>
+ <div class="two">
+  <div><h4>What is likely to change</h4><ul>
+   <li><b>Prices are dropping.</b> Micro-OLED displays are expected to get cheaper as Samsung Display and LG Display ramp up production for VR headsets, and that carries over to motorcycle HUDs. RideView&#39;s own parts list, an ESP32 under $3 and sensors that cost a few dollars each, shows that a student can build a basic HUD now. Cheap imports will not be far behind.</li>
+   <li><b>Crash detection is becoming normal.</b> Livall already sends a rider&#39;s location within 90 seconds of a detected fall, so more location data will flow to more people.</li>
+   <li><b>Pressure to act is growing.</b> 6,228 motorcyclists were killed in 2024, and Europe&#39;s accessory rules and the Cyber Resilience Act shape products sold worldwide.</li>
+  </ul></div>
+  <div><h4>What is likely to stay constrained</h4><ul>
+   <li><b>Testing capacity.</b> NHTSA has always relied on self-certification and does not test helmets with devices attached. Expecting it to crash-test every helmet-and-pod combination, the way ECE 22.06 does, is not realistic soon.</li>
+   <li><b>Price.</b> A certified all-in-one helmet like Shoei&#39;s costs about $1,500, out of reach for many riders. A policy that simply banned clip-ons would send riders back to their phones.</li>
+   <li><b>Data law.</b> Until the U.S. has a comprehensive privacy law, location data from crash alerts has little protection beyond FTC action after harm.</li>
+  </ul></div>
+ </div>
  <h3>Drivers</h3>
  <p>The drivers come from <b>PESTELED</b>, using six of its factors. A factor is not necessarily a cause, so each one states an assumption, what may change and what stays constrained, rather than a prediction.</p>
  <div class="gov">
@@ -303,7 +375,7 @@ td:first-child{font-weight:600}
   <div><h4>Ethical</h4><p>Riders gain convenience, while other road users carry risk without a say, and ride data can be used without real consent.</p><p class="mc"><b>Assumption today:</b> the rider&#39;s choice also puts others at risk.</p><p class="mc"><b>May change:</b> as HUDs spread, more people are affected without choosing it.</p><p class="mc"><b>Stays constrained:</b> the tension between one rider&#39;s convenience and everyone else&#39;s safety.</p></div>
  </div>
  <h3>Cone of plausibility</h3>
- <p>The baseline is what happens if today&#39;s assumptions hold. Its weakest assumption is that no one in the U.S. will regulate helmet add-ons. The alternatives show what happens if that assumption fails in different ways, and a wildcard sits outside the <b>cone of plausibility</b>. The indicators for each path are the observable signs that tell policymakers which future is unfolding and when to act.</p>
+ <p>This is <b>scenario forecasting</b>: the future is plural, so instead of one prediction the cone sets out plausible narratives built from the drivers. The baseline is what happens if today&#39;s assumptions hold. Its weakest assumption is that no one in the U.S. will regulate helmet add-ons. The alternatives show what happens if that assumption fails in different ways, and a wildcard sits outside the <b>cone of plausibility</b>. The indicators for each path are the observable signs that tell policymakers which future is unfolding and when to act.</p>
  <div class="split">
   <div class="fig conefig"><svg id="cone" role="img" aria-label="A cone widening from today toward four futures: plausible better, the probable baseline, plausible worse, and a wildcard"></svg></div>
   <div>
@@ -320,7 +392,7 @@ td:first-child{font-weight:600}
  </ol>
  <h3>Why now</h3>
  <p>The baseline rests on its weakest assumption, that no one in the U.S. will regulate helmet add-ons, and that assumption is already moving: Europe requires accessory approval, New South Wales changed its policy after testing, and Washington State could adopt display and data rules. Setting rules now, before the worse path&#39;s indicators appear, keeps the better path open. Most of the EU Cyber Resilience Act applies from 11 December 2027.</p>
- <p>A message preview on the visor is a <b>channel factor</b>, a small detail that makes reading and replying mid-ride easy. Policy is a way to design that situation, so riders are not left to resist it alone.</p>
+ <p>A HUD is itself a <b>channel factor</b>, a small detail that opens up new behavior, and that works both ways. A turn arrow makes checking navigation easier and reduces distraction, while a message preview or a song title popping up makes reading and replying mid-ride easy. A good policy has to decide which details the device can show while the bike is moving. Policy is a way to design that situation, so riders are not left to resist it alone.</p>
 </section>
 
 <section class="part" id="policy" data-t="4. Advocate for a policy" hidden>
@@ -328,7 +400,7 @@ td:first-child{font-weight:600}
  <h3 style="margin-top:0">A. Explain the idea as simply as possible</h3>
  <h4 style="font:700 22px 'Saira Semi Condensed',sans-serif;margin:0 0 8px">The policy: Safe Heads-Up Riding</h4>
  <p style="font-size:19px">To NHTSA and the Washington State Legislature: helmet HUDs should be <b>allowed, but only if they are limited, tested and private</b>, because that targets the real risks of distraction, untested helmets and data misuse without banning a technology that can make riding safer.</p>
- <p>Like the Republic and the Seattle Surveillance Open Letter, the policy names its audience and its values up front: attention on the road, rider control of ride data, and an open market for small makers. These are the right values because they protect the people who carry the risk, including those with no say. The policy also keeps <b>purpose separate from solution</b>. The job is riding safely without looking down, and a HUD is only one way to do it.</p>
+ <p>This is <b>normative ethics</b> applied to policy: a claim about what ought to be, and a design for organizing participation and governing value tensions. Like the Republic and the Seattle Surveillance Open Letter, the policy names its audience and its values up front: attention on the road, rider control of ride data, and an open market for small makers. These are the right values because they protect the people who carry the risk, including those with no say.</p>
  <ol class="rules">
   <li><svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="10" fill="var(--hud)" opacity=".18"/><path d="M14 40V28h12v-6l10 10-10 10v-6h-6v4z" fill="var(--hud)"/><path d="M44 22l10 10M54 22L44 32" stroke="var(--sig)" stroke-width="4" stroke-linecap="round"/></svg>
    <div><h4>Show only what riding needs.</h4><p>While the vehicle is moving, a HUD may display navigation, speed, the speed limit and safety alerts. Texts, notifications, video and social media are prohibited. The visor at the top shows this rule at work.</p></div></li>
@@ -337,6 +409,7 @@ td:first-child{font-weight:600}
   <li><svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="6" fill="var(--hud)" opacity=".25"/><path d="M32 18c-6 0-10 4-10 10 0 7 10 16 10 16s10-9 10-16c0-6-4-10-10-10z" fill="var(--hud)"/><circle cx="32" cy="28" r="4" fill="var(--panel)"/><path d="M8 50h48" stroke="var(--sig)" stroke-width="4"/></svg>
    <div><h4>Keep ride data with the rider.</h4><p>Location and crash data stay on the rider's phone by default, cannot be sold, and are shared with insurers only if the rider opts in. Crash alerts must work without creating an account.</p></div></li>
  </ol>
+ <p>Why I think this is ethical: right now, all the responsibility for staying safe falls on the rider, who has the least information and the most pressure. This policy moves that responsibility to the people building the devices, because they are the ones who can design the risk out. And it does that without banning clip-ons, which would just push riders back to their phones.</p>
  <h3>The policy at a glance</h3>
  <table class="stack"><thead><tr><th>Category</th><th>Under Safe Heads-Up Riding</th></tr></thead><tbody>
  <tr><td>Permitted</td><td>Helmet HUDs showing navigation, speed, the speed limit and safety alerts while moving; other content once the vehicle has stopped</td></tr>
@@ -345,15 +418,38 @@ td:first-child{font-weight:600}
  <tr><td>Changed</td><td>FMVSS No. 218 expanded to cover attachments sold for helmets</td></tr>
  <tr><td>Created</td><td>A U.S. "universal accessory" certification route like Europe's, with lower fees for small companies</td></tr>
  </tbody></table>
+ <h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">How a device would be checked</h4>
+ <ol class="flow">
+  <li>The maker designs the HUD to show only navigation, speed, the speed limit and safety alerts while moving, with ride data kept on the phone.</li>
+  <li>The helmet and HUD pass the universal-accessory test under an expanded FMVSS No. 218.</li>
+  <li>Certification at the point of sale checks the display limit and the data defaults, since police cannot see a display on the road.</li>
+  <li>Sellers of devices that break the rules face FTC action, and what rider groups report after living with the devices feeds back into the test.</li>
+ </ol>
  <h3>Three designs compared</h3>
  <table class="stack"><thead><tr><th>Design</th><th>Outcome</th><th>Values protected</th><th>Who bears the burden</th><th>Why it is or is not justified</th></tr></thead><tbody>
  <tr><td>Rider responsibility (today)</td><td>Companies decide what HUDs show; no combined testing; ride data can be sold</td><td>Maker flexibility</td><td>Riders, and other road users with no say</td><td>Avoids rules, but leaves the real risks unmanaged</td></tr>
  <tr><td>Outright ban</td><td>No helmet HUDs at all</td><td>Caution</td><td>Riders, who lose a tool that cut long glances in a simulator, and startups</td><td>Removes HUD distraction, but also the safety benefit</td></tr>
  <tr><td>Safe Heads-Up Riding</td><td>HUDs allowed, but limited, tested and private</td><td>Attention on the road, rider control of data, an open market</td><td>Makers, through testing costs eased by a shared test and lower fees</td><td>Targets the real risks without banning a technology that can make riding safer</td></tr>
  </tbody></table>
- <p>As each Justice did in Counterman, each of these designs argues for a different <b>design of society</b>, protecting different values and placing the burden on different people. Safe Heads-Up Riding does not treat the HUD, or certification alone, as a <b>talisman</b>; it pairs testing with display and data rules. It also refuses to make riders the <b>scapegoat</b>, as BMW&#39;s notice does. The visor at the top of this page works as <b>sentimental education</b> in Rorty&#39;s sense: it tells the rider&#39;s story and shows the message being held back, so readers see the situation instead of blaming careless riders.</p>
+ <p>As each Justice did in Counterman, each of these designs argues for a different <b>design of society</b>, protecting different values and placing the burden on different people. The visor at the top of this page works as <b>sentimental education</b> in Rorty&#39;s sense: it tells the rider&#39;s story and shows the message being held back, so readers see the situation instead of blaming careless riders.</p>
  <h3>B. Explain the practical challenge of living with the policy</h3>
- <div id="living"></div>
+ <p>Living with the policy starts with keeping <b>purpose separate from solution</b>. The problem is distraction, untested helmet add-ons and misuse of ride data. The evidence that today&#39;s arrangement fails is that no law limits what a HUD shows, no one tests a helmet with a HUD attached, and the FTC acts only after harm. The people it fails are riders, and other road users with no say. The job is riding safely without looking down, and a HUD is only one way to do it. So the policy does not treat the HUD, or certification alone, as a <b>talisman</b>; it pairs testing with display and data rules. It also refuses to make riders the <b>scapegoat</b>, as BMW&#39;s notice does, because a scapegoat stands in for a design problem and leads to doubling down when results do not appear.</p>
+ <p>Implementation means different work for each group. Some must comply, some must enforce or maintain the rules, some will resist, and everyone else has to live with and adapt to the result.</p>
+ <table class="stack"><thead><tr><th>Stakeholder</th><th>What they must do</th><th>What changes for them</th><th>Likely challenge or pushback</th></tr></thead><tbody>
+ <tr><td>Everyday riders</td><td>Live with it</td><td>Clearer choices: a HUD shows only what riding needs, and ride data stays on their phone</td><td>Prices may rise a little, and some will buy uncertified devices online. Some may see limits as overreach, as with helmet laws, but the policy bans no device, only distracting features, which makes it easier to accept</td></tr>
+ <tr><td>Delivery riders</td><td>Adapt to it</td><td>Navigation stays; message pop-ups stop while moving</td><td>Platforms push order alerts nonstop, so riders may try to get them back</td></tr>
+ <tr><td>Families and emergency contacts</td><td>Live with it</td><td>Crash alerts work without an account, and location data cannot be sold</td><td>Riders still have to set them up as contacts</td></tr>
+ <tr><td>Startups like RideView</td><td>Comply with it</td><td>Must pass the helmet-and-HUD test and build in the display limit and data defaults</td><td>Testing costs. A shared universal test and lower fees for small companies keep the market open, so the rule does not only protect BMW-sized firms</td></tr>
+ <tr><td>Large makers (EyeLights, Shoei, Sena, BMW)</td><td>Comply with it</td><td>Mostly already certify in Europe</td><td>May lobby to make the U.S. rule copy ECE exactly, which would favor the big brands</td></tr>
+ <tr><td>Helmet makers</td><td>Resist, then adapt</td><td>Lose the power to block accessories, but helmets are still tested with them</td><td>May resist losing control. The universal-accessory route stops them from blocking competitors while still requiring safety testing</td></tr>
+ <tr><td>NHTSA</td><td>Enforce and maintain it</td><td>Expands FMVSS No. 218 and runs the universal-accessory test</td><td>Moves slowly and has always relied on self-certification; staff would need to check how a display behaves, not only how the helmet holds up</td></tr>
+ <tr><td>FTC</td><td>Enforce it</td><td>Acts against sellers whose devices break the display or data rules</td><td>Acts case by case, after a device is on sale</td></tr>
+ <tr><td>Washington State and police</td><td>Enforce it</td><td>Washington adopts the display and data rules first, as states have done with privacy</td><td>Police cannot see what a display shows, so enforcement happens at sale, not traffic stops. Devices bought online from overseas will still slip through</td></tr>
+ <tr><td>Platforms</td><td>Comply and adapt</td><td>Google&#39;s distraction rules already match rule 1</td><td>The data rules may mean changes to their apps</td></tr>
+ <tr><td>Insurers and data buyers</td><td>Resist, then adapt</td><td>Get ride data only when a rider opts in</td><td>Lose easy access to ride data and are likely to lobby against rule 3</td></tr>
+ </tbody></table>
+ <h4 style="font:700 20px 'Saira Semi Condensed',sans-serif;margin:26px 0 6px">What this means for RideView</h4>
+ <p>If RideView had to follow this policy, its design would have to change. The glued base plate would need to pass the universal-accessory test with the helmets it is sold for, or be redesigned. Message notifications would be held until the bike stops. Crash detection would have to keep location data on the rider&#39;s phone, work without an account, and get much more real testing. I think that is the right outcome. The policy holds RideView to the same standard as Shoei.</p>
   <h3>RACI under the policy</h3>
  <table class="stack"><thead><tr><th>Decision</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th><th>Why</th></tr></thead><tbody>
  <tr><td>What the HUD shows while moving</td><td>HUD maker</td><td>NHTSA, through certification at the point of sale</td><td>Rider groups</td><td>Riders</td><td>Makers control the display, and checking at sale works because police cannot see it; the FTC can act against sellers</td></tr>
@@ -369,11 +465,12 @@ td:first-child{font-weight:600}
  </div>
  <p>A <b>reality check</b> keeps this honest. HUD makers must build to the limit and pass the test, and they have the power to, because they control the display and certification checks it at sale. Helmet makers and insurers may resist; the universal route and opt-in answer them, and they are worth recruiting early as <b>critics</b>, because they reveal what they value, what they fear losing and what the policy may have misunderstood. The result will not be complete: police cannot see displays, and overseas devices will slip through. Starting in Washington is where the change is most realistic to put into practice.</p>
  <p>The evidence needs the same care. The <b>evidence</b> is that a helmet HUD produced 45 percent fewer dangerously long glances than a smartphone in one simulator study. The <b>finding</b> is that a limited HUD cut long glances in a simulator. The <b>interpretation</b>, that limited HUDs may be safer on real roads, still needs more evidence, since other research warns about divided attention.</p>
+ <p>There is also <b>epistemic humility</b> to practice here. I am the one designing RideView, so my reasons for thinking it is safe are just one perspective. I do not know exactly how strict the universal-accessory test should be; that needs helmet engineers. A rule enforced at the point of sale only works if most devices are sold through legal channels. The real test is how people live with a policy, so I would expect to revise it once riders have.</p>
  <p class="close" style="margin-top:26px">The policy raises costs and will not catch every device. It still targets the real risks of distraction, untested helmets and data misuse, without banning a technology that can make riding safer.</p>
 <div class="cc" style="background:var(--panel);border:2px solid var(--hud)"><h3>What makes this policy ethical?</h3>
-<table class="stack"><thead><tr><th>Question</th><th>Answer</th><th>Where in the app</th></tr></thead><tbody><tr><td>What is the technology and the artifact?</td><td>RideView, a clip-on helmet HUD, is the artifact. Bluetooth LE, GPS, motion sensing and digital maps are the technologies it applies.</td><td>Section 1</td></tr><tr><td>Who are the stakeholders?</td><td>Direct: riders, HUD makers, helmet makers, platforms. Indirect: other road users, regulators, insurers and data buyers.</td><td>Section 2A</td></tr><tr><td>What lived experiences cannot be simulated?</td><td>A message arriving while riding in traffic; a crash in a helmet never tested with a device attached; being the driver or pedestrian next to a rider looking at a screen. The visor at the top and the 45% simulator study are only simulations, and simulation is no substitute, which is why rider groups are Consulted.</td><td>Sections 2A and 4B</td></tr><tr><td>What values matter to stakeholders?</td><td>Riders: convenience and freedom. Other road users: safety. Makers: an open, affordable market. Helmet makers: control. Insurers: access to ride data. The policy&#39;s core values: attention on the road, rider control of data, an open market.</td><td>Sections 2A and 4A</td></tr><tr><td>What purpose are they pursuing?</td><td>Each group&#39;s job story, such as riders wanting directions without looking down so they can arrive safely.</td><td>Section 2A</td></tr><tr><td>What constraints and incentives shape their situation?</td><td>Riders: the available choice to read texts while riding. Startups: compliance costs. Insurers: profit from ride data. Helmet makers: protecting their certification. Regulators: NHTSA&#39;s self-certification tradition.</td><td>Sections 2 and 3</td></tr><tr><td>What drivers exist for the macro-environment?</td><td>Six PESTELED drivers (technological, legal, social, economic, political, ethical) and the cone of plausibility.</td><td>Section 3</td></tr><tr><td>How does the policy allocate power and duty?</td><td>The maker, who holds power over the display, carries the duty to limit it; NHTSA is accountable for testing; the FTC for data; riders stay in control of their data.</td><td>Section 4B RACI</td></tr>
+<table class="stack"><thead><tr><th>Question</th><th>Answer</th><th>Where in the app</th></tr></thead><tbody><tr><td>What is the technology and the artifact?</td><td>RideView, a clip-on helmet HUD, is the artifact. An ESP32 chip, an OLED display, motion and proximity sensing, Bluetooth LE, GPS and digital maps are the technologies it applies.</td><td>Section 1</td></tr><tr><td>Who are the stakeholders?</td><td>Direct: riders, delivery riders, HUD makers, helmet makers, platforms. Indirect: passengers, other road users, families and emergency contacts, regulators, insurers and data buyers, safety advocates.</td><td>Section 2A</td></tr><tr><td>What lived experiences cannot be simulated?</td><td>A message arriving while riding in traffic; a crash in a helmet never tested with a device attached; being the driver or pedestrian next to a rider looking at a screen. The visor at the top and the 45% simulator study are only simulations, and simulation is no substitute, which is why rider groups are Consulted.</td><td>Sections 2A and 4B</td></tr><tr><td>What values matter to stakeholders?</td><td>Riders: convenience and freedom. Other road users: safety. Makers: an open, affordable market. Helmet makers: control. Insurers: access to ride data. The policy&#39;s core values: attention on the road, rider control of data, an open market.</td><td>Sections 2A and 4A</td></tr><tr><td>What purpose are they pursuing?</td><td>Each group&#39;s job story, such as riders wanting directions without looking down so they can arrive safely.</td><td>Section 2A</td></tr><tr><td>What constraints and incentives shape their situation?</td><td>Riders: the available choice to read texts while riding. Startups: compliance costs. Insurers: profit from ride data. Helmet makers: protecting their certification. Regulators: NHTSA&#39;s self-certification tradition.</td><td>Sections 2 and 3</td></tr><tr><td>What drivers exist for the macro-environment?</td><td>Six PESTELED drivers (technological, legal, social, economic, political, ethical) and the cone of plausibility.</td><td>Section 3</td></tr><tr><td>How does the policy allocate power and duty?</td><td>The maker, who holds power over the display, carries the duty to limit it; NHTSA is accountable for testing; the FTC for data; riders stay in control of their data.</td><td>Section 4B RACI</td></tr>
 <tr><td>What representations within the policy might not be true?</td><td>See the table below.</td><td>Section 4</td></tr></tbody></table>
-<h4 style="font:700 19px 'Saira Semi Condensed',sans-serif;margin:22px 0 6px">Representations that might not be true (simulacra, Week 8)</h4>
+<h4 style="font:700 19px 'Saira Semi Condensed',sans-serif;margin:22px 0 6px">Representations that might not be true</h4>
 <table class="stack"><thead><tr><th>Representation</th><th>How the policy checks it</th></tr></thead><tbody><tr><td>The new universal-accessory certification could become a simulacrum, like today&#39;s DOT sticker, if lab tests do not match real crashes.</td><td>Testing the helmet and device together before sale, and updating tests with real-road evidence.</td></tr><tr><td>&quot;Opt-in&quot; can look like consent without real choice.</td><td>Crash alerts must work without an account, and selling data is banned outright.</td></tr><tr><td>&quot;Data stays on the phone by default&quot; is only true if apps honor it.</td><td>FTC enforcement against makers and platforms.</td></tr><tr><td>Rider groups that are Consulted may have participation without decision power.</td><td>Their input is required on every decision, not optional.</td></tr><tr><td>The 45% result comes from a simulator, not real roads.</td><td>Real-road evidence before treating HUDs as proven safe.</td></tr></tbody></table></div>
 </section>
 
@@ -398,34 +495,38 @@ $('#mv').onclick=()=>{moving=true;hud()};$('#st').onclick=()=>{moving=false;hud(
 
 /* Part 1 tech */
 const tech=[
- ['esp','ESP32 microcontroller','The device\'s "brain," controlling what the display shows.',[433,271,26]],
- ['display','Display','A display, its type still to be chosen, placed in the rider\'s field of view.',[483,240,30]],
- ['sensors','Sensors','An IMU (accelerometer and gyroscope) for crash detection, an ambient light sensor that adjusts brightness, and a wear sensor that detects when the helmet is on.',[210,250,30]],
- ['ble','Bluetooth Low Energy','The low-power link to the rider\'s phone.',[510,325,40]],
- ['app','Phone app and navigation SDK','Google Maps or Mapbox supplies routes and speed limits.',[548,408,52]],
- ['gps','GPS, battery and mount','Location tracking, power, and the clip that holds it on the helmet.',[200,305,40]]];
+ ['esp','ESP32 microcontroller','The "brain": a 240 MHz dual-core chip with Wi-Fi and Bluetooth, under $3 at scale. Every feature runs through this one chip.','Radio approval, firmware updates and security.',[433,271,26]],
+ ['display','Display','A small OLED screen (the prototype uses a 0.96-inch, 128 × 64 pixel SSD1306) placed in the rider\'s field of view. It shows the arrow, distance, speed and alerts.','Distraction, and where in the rider\'s view it sits.',[483,240,30]],
+ ['sensors','Sensors','An accelerometer and gyroscope (IMU) picks up the sudden g-force of a crash and triggers an SOS. An ultrasonic sensor warns of something close behind. A temperature and humidity sensor tracks the helmet\'s climate, an ambient light sensor adjusts brightness, and a wear sensor detects when the helmet is on.','False crash alarms, who gets the rider\'s location, and riders trusting a sensor that is not perfect.',[210,250,30]],
+ ['ble','Bluetooth Low Energy and audio','The low-power link to the companion phone app, plus a Bluetooth audio module and a bone-conduction speaker for calls and music.','App store rules, what data the app collects, and phone use while riding.',[510,325,40]],
+ ['app','Phone app and navigation SDK','A navigation SDK, such as Google\'s or Mapbox, supplies turn-by-turn routes and speed limits.','The platform\'s terms decide what the device is allowed to show and store.',[548,408,52]],
+ ['gps','GPS, battery and mount','Location tracking, power, and a magnetic mount on a glued base plate that holds the pod on the helmet.','Whether the helmet still meets its crash standard once the mount is attached.',[200,305,40]]];
 $('#techList').innerHTML=tech.map((t,i)=>`<li><button data-i="${i}" aria-pressed="false">${t[1]}</button></li>`).join('');
 const pickTech=i=>{const t=tech[i];document.querySelectorAll('#techList button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
- $('#techDetail').innerHTML=`<p><b>${t[1]}:</b> ${t[2]}</p>`;
- const [x,y,r]=t[3];let extra='';if(t[0]=='sensors')extra='<circle cx="352" cy="96" r="18"/><circle cx="261" cy="336" r="20"/>';if(t[0]=='gps')extra='<circle cx="435" cy="290" r="44"/>';
+ $('#techDetail').innerHTML=`<p><b>${t[1]}:</b> ${t[2]}</p><p style="margin-top:8px"><b>Policy question it raises:</b> ${t[3]}</p>`;
+ const [x,y,r]=t[4];let extra='';if(t[0]=='sensors')extra='<circle cx="352" cy="96" r="18"/><circle cx="261" cy="336" r="20"/>';if(t[0]=='gps')extra='<circle cx="435" cy="290" r="44"/>';
  $('#ring').innerHTML=`<circle cx="${x}" cy="${y}" r="${r}" class="pulse"/>${extra}`;};
 $('#techList').onclick=e=>{const b=e.target.closest('button');if(b)pickTech(+b.dataset.i)};pickTech(0);
 
 /* Part 2 stakeholders */
 const sh=[
- ['Riders','gain convenience but carry the risks: distraction, weaker helmet protection, and data collection.','When I ride to an unfamiliar place, I want directions without looking down, so I can arrive safely.','Direct'],
- ['Other road users','are affected by a distracted rider but have no say in how HUDs are designed.','When I share the road with a rider wearing a HUD, I want that rider watching the road, so I can get where I am going safely.','Indirect'],
- ['HUD makers','(RideView, Tilsberk, BMW) want flexible rules. Startups cannot afford compliance the way large firms can.','When I bring a new HUD to market, I want rules I can afford to meet, so I can compete with large firms.','Direct'],
- ['Helmet makers','want control over what attaches to their helmets. Some partner instead: Schuberth offered the NUVIZ HUD with its own helmet mount.','When someone attaches a device to my helmet, I want a say in what it is, so I can stand behind my helmet&#39;s protection.','Direct'],
- ['Platforms','(navigation SDKs, phone operating systems, app stores) set private rules through their terms of service.','When a HUD uses my maps or app store, I want it to follow my terms of service, so I can control how my platform is used.','Direct'],
- ['Regulators','NHTSA (helmet safety), the FTC (privacy), the FCC (wireless devices), and state lawmakers and police.','When a new device mixes helmets and electronics, I want clear authority over it, so I can protect safety and privacy.','Indirect'],
- ['Insurers and data buyers','profit from ride and location data. Usage-based insurance already prices policies on where, when and how people drive.','When I set a premium, I want ride and location data, so I can price on where, when and how people ride.','Indirect']];
-const pos=sh.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/sh.length;return[50+36*Math.cos(a),50+38*Math.sin(a)]});
+ ['Riders','use it. They gain convenience but carry the risks: distraction, weaker helmet protection, and data collection. Price decides a lot, since a certified all-in-one smart helmet costs about $1,500.','When I ride to an unfamiliar place, I want directions without looking down, so I can arrive safely.','Use it · direct stakeholder'],
+ ['Delivery riders','are the heaviest users and depend on navigation for their income. Paid per trip on routes they have never taken, they are constantly pressured to check a phone.','When I deliver to an address I do not know, I want the next turn in view, so I can finish the trip quickly without holding my phone.','Depend on it · direct stakeholder'],
+ ['Passengers','ride on the back. They are affected by what the rider wears and looks at, but have no say in either.','When I ride on the back, I want the rider focused on the road, so I can arrive safely.','Affected by it · indirect stakeholder'],
+ ['Other road users','(pedestrians and drivers) are affected by a distracted rider but have no say in how HUDs are designed.','When I share the road with a rider wearing a HUD, I want that rider watching the road, so I can get where I am going safely.','Affected by it · indirect stakeholder'],
+ ['Families','and emergency contacts depend on crash alerts. They get the SOS and the rider&#39;s location after a crash, and a false alarm can cause real panic.','When someone I love has crashed, I want to know fast and where, so I can get help to them.','Depend on it · indirect stakeholder'],
+ ['HUD makers','(RideView, Tilsberk, BMW, EyeLights, Shoei, Sena, Livall) build it and want flexible rules. Each sets its own safety bar, because no rule sets one for them. Startups cannot afford compliance the way large firms can.','When I bring a new HUD to market, I want rules I can afford to meet, so I can compete with large firms.','Build it · direct stakeholder'],
+ ['Helmet makers','want control over what attaches to their helmets. Some partner instead: Schuberth offered the NUVIZ HUD with its own helmet mount. Under Europe&#39;s ECE 22.06, they decide which accessories are approved.','When someone attaches a device to my helmet, I want a say in what it is, so I can stand behind my helmet&#39;s protection.','Build and govern helmet safety · direct stakeholder'],
+ ['Platforms','(navigation SDKs, phone operating systems, app stores) set private rules through their terms of service, which decide what navigation data a HUD can show and store.','When a HUD uses my maps or app store, I want it to follow my terms of service, so I can control how my platform is used.','Govern it by contract · direct stakeholder'],
+ ['Regulators','NHTSA (helmet safety), the FTC (privacy), the FCC (wireless devices), and state lawmakers and police govern it, each over one piece.','When a new device mixes helmets and electronics, I want clear authority over it, so I can protect safety and privacy.','Govern it · indirect stakeholder'],
+ ['Insurers','and data buyers profit from ride and location data. Usage-based insurance already prices policies on where, when and how people drive.','When I set a premium, I want ride and location data, so I can price on where, when and how people ride.','Depend on its data · indirect stakeholder'],
+ ['Safety advocates','and other critics oppose or question it. They worry that more screens in helmets will mean more distraction, and they ask for real evidence.','When a new screen goes into helmets, I want evidence that it reduces distraction, so I can support it without adding risk.','Oppose it · indirect stakeholder']];
+const pos=[[50,8],[81,8],[86,32],[82,55],[84,78],[70,93],[30,93],[16,78],[14,55],[14,32],[19,8]];
 $('#orbit').insertAdjacentHTML('beforeend',sh.map((s,i)=>`<button data-i="${i}" aria-pressed="false" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${s[0]}</button>`).join(''));
 $('#orbitLines').setAttribute('viewBox','0 0 100 100');$('#orbitLines').setAttribute('preserveAspectRatio','none');
 const drawOrbit=k=>{$('#orbitLines').innerHTML=pos.map((p,i)=>`<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}" stroke="${i==k?'var(--sig)':'var(--line)'}" stroke-width="${i==k?.8:.4}" vector-effect="non-scaling-stroke" style="stroke-width:${i==k?3:1.5}px"/>`).join('')};
 const pickSh=i=>{document.querySelectorAll('#orbit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));drawOrbit(i);
- $('#shDetail').innerHTML=`<p><b>${sh[i][0]}</b> ${sh[i][1]}</p><p style="margin-top:8px"><b>Job story:</b> ${sh[i][2]}</p><p style="margin-top:8px;color:var(--mute);font-size:14.5px">${sh[i][3]} stakeholder</p>`};
+ $('#shDetail').innerHTML=`<p><b>${sh[i][0]}</b> ${sh[i][1]}</p><p style="margin-top:8px"><b>Job story:</b> ${sh[i][2]}</p><p style="margin-top:8px;color:var(--mute);font-size:14.5px">${sh[i][3]}</p>`};
 $('#orbit').onclick=e=>{const b=e.target.closest('button');if(b)pickSh(+b.dataset.i)};pickSh(0);
 
 /* Part 3 cone */
@@ -445,14 +546,6 @@ $('#futList').innerHTML=fut.map((f,i)=>`<li><button data-i="${i}">${f[0]}</butto
 const pickFut=i=>{fk=i;document.querySelectorAll('#futList button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#futDetail').innerHTML=`<p><b>${fut[i][0]}:</b> ${fut[i][1]}</p>`;$('#futDetail').style.borderColor=i>=2?'var(--sig)':'var(--hud)';drawCone()};
 $('#futList').onclick=e=>{const b=e.target.closest('button');if(b)pickFut(+b.dataset.i)};pickFut(1);
 
-/* Part 4 living */
-const liv=[['Startups like RideView','face testing costs. A shared universal test and lower fees for small companies keep the market open, so the rule does not only protect BMW-sized firms.'],
- ['Helmet makers','may resist losing control. The universal-accessory route stops them from blocking competitors while still requiring safety testing.'],
- ['Enforcement','is hard because police cannot see what a display shows. The rule is enforced mainly at the point of sale, through certification and FTC action, not traffic stops. Devices bought online from overseas will still slip through.'],
- ['Riders','may see limits as overreach, as with helmet laws. The policy bans no device, only distracting features, which makes it easier to accept.'],
- ['Insurers and data buyers','lose easy access to ride data and are likely to lobby against rule 3.'],
- ['Regulators','NHTSA moves slowly and has always relied on self-certification. Washington State could adopt the display and data rules first, as states have done with privacy.']];
-$('#living').innerHTML=liv.map((l,i)=>`<details open><summary>${l[0]}</summary><p>${l[0]}${/^[A-Z]/.test(l[1])?': ':' '}${l[1]}</p></details>`).join('');
 
 /* Routing */
 const parts=[...document.querySelectorAll('.part')];
