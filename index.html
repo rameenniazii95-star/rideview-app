@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideView policy explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear, confident class policy brief turned into something you can ride through.
+   IDEA: the page behaves like a helmet visor: a heads-up overlay on the road, then the policy behind it.
+   PICTURE: a rider's-eye road scene with HUD overlay that obeys rule 1 live; helmet cutaway; stakeholder orbit; plausibility cone.
+   COLOUR and TYPE: asphalt deep tone, HUD cyan as dominant light, signal orange accent; Saira Semi Condensed + Inter.
+   LAYOUT: visor hero full width, sticky part tabs, one part at a time with its own figure, prev/next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f1,#0f1215);--ink:light-dark(#14181d,#e7ebee);--mute:light-dark(#56606a,#9aa6b0);--panel:light-dark(#ffffff,#171c21);--line:light-dark(#d9dde0,#2a3138);--hud:light-dark(#078b80,#4ee3d2);--sig:light-dark(#d4480f,#ff7d45);--asph:#0d1114}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Semi Condensed",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:22px;margin:30px 0 10px}
+a{color:var(--hud);text-underline-offset:3px}
+p{max-width:68ch;margin:0 0 14px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--asph);color:#e9f2f2;padding-bottom:28px}
+.hero .meta{color:#93a4ab;margin:10px 0 22px}
+.hero p.lede{color:#c9d6d9;font-size:17px}
+.visor{position:relative;border-radius:28px 28px 120px 120px/28px 28px 60px 60px;overflow:hidden;background:#05080a;box-shadow:0 0 0 6px #1b2329,0 30px 60px #0008}
+.visor svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+button[aria-pressed=true]{background:#4ee3d2;color:#062220;border-color:#4ee3d2}
+.status{color:#b8c7cb;font-size:15px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav.tabs a{flex:none;display:block;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font:600 15px Inter,sans-serif;border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--sig)}
+.scroll{overflow-x:auto}
+.part[hidden]{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;background:var(--panel);border-radius:18px;padding:12px}
+.fig svg{display:block;width:100%;height:auto}
+.picks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.picks button{width:100%;text-align:left;border-radius:12px;border:1px solid var(--line);padding:10px 14px;min-height:44px;font-weight:600}
+.picks button[aria-pressed=true]{background:var(--hud);border-color:var(--hud);color:var(--panel)}
+.detail{margin-top:14px;padding:16px 18px;background:var(--panel);border-radius:14px;border-left:4px solid var(--hud)}
+.detail p{margin:0}
+.orbit{position:relative;aspect-ratio:1/0.82;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hud) 16%,transparent) 0 18%,transparent 18.5%),var(--panel);border-radius:18px}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 18px "Saira Semi Condensed",sans-serif;color:var(--hud);text-align:center}
+.orbit button{position:absolute;transform:translate(-50%,-50%);background:var(--bg);font-size:14px;padding:0 14px;white-space:nowrap}
+.orbit button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff}
+@media(max-width:600px){.orbit{aspect-ratio:auto;background:none;display:flex;flex-wrap:wrap;gap:8px}.orbit svg,.orbit .core{display:none}.orbit button{position:static;transform:none}}
+.gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:10px}
+.gov div{padding-top:12px;border-top:2px solid var(--ink)}
+.gov svg{width:44px;height:44px;color:var(--hud)}
+.gov h4{font:700 19px "Saira Semi Condensed",sans-serif;margin:8px 0 6px}
+.gov p{font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,48px);margin:18px 0 6px}
+.stats div{max-width:240px}
+.stats b{display:block;font:700 clamp(36px,5vw,52px)/1 "Saira Semi Condensed",sans-serif;color:var(--sig)}
+.stats span{font-size:15px;color:var(--mute)}
+.conefig{position:relative;min-height:320px}
+.conefig svg{position:absolute;inset:0;width:100%;height:100%}
+.rules{counter-reset:r;display:grid;gap:18px;margin:6px 0 0;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border-radius:16px;padding:18px}
+.rules svg{width:64px;height:64px}
+.rules h4{font:700 21px "Saira Semi Condensed",sans-serif;margin:2px 0 6px}
+.rules p{margin:0;font-size:15.5px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 18px "Saira Semi Condensed",sans-serif}
+details p{margin:0 0 12px}
+.close{font-size:18px;border-left:4px solid var(--sig);padding-left:16px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager button{color:var(--ink)}
+.count{font:700 clamp(36px,5vw,52px)/1 "Saira Semi Condensed",sans-serif;color:var(--hud)}
+@media(max-width:600px){.rules li{grid-template-columns:minmax(0,1fr)}.rules svg{width:48px;height:48px}.lbl{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}.part{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.ride{position:fixed;inset:0;z-index:20;pointer-events:none;visibility:hidden;background:#05080a;overflow:hidden}
+.ride svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <h1>RideView: An Ethical Tech Policy for Helmet Heads-Up Displays</h1>
+  <div class="meta">INFO 355 · Prof. Li · 8 December 2026 · Rameen</div>
+  <div class="visor">
+   <svg viewBox="0 0 960 420" role="img" aria-label="A rider's view through the helmet visor: a road ahead with a heads-up overlay showing a turn arrow, speed and speed limit">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16313d"/><stop offset="1" stop-color="#e98a5a"/></linearGradient>
+     <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4246"/><stop offset="1" stop-color="#15191b"/></linearGradient>
+     <radialGradient id="vg" cx=".5" cy=".45" r=".7"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+    </defs>
+    <rect width="960" height="230" fill="url(#sky)"/>
+    <circle cx="610" cy="214" r="34" fill="#ffd2a1" opacity=".9"/>
+    <path class="hills" d="M-200 230 L-80 180 L0 230 L120 170 L230 205 L360 150 L470 200 L600 160 L720 205 L860 165 L960 200 L1080 170 L1200 210 V240 H-200Z" fill="#253038"/>
+    <path d="M0 240 L160 205 L300 228 L470 196 L640 226 L800 200 L960 230 V250 H0Z" fill="#1a2329"/>
+    <rect y="240" width="960" height="180" fill="#20282c"/>
+    <path d="M440 240 H520 L860 420 H100Z" fill="url(#rd)"/>
+    <g class="lane" fill="#e9e3cf"></g>
+    <path d="M440 240 L100 420" stroke="#d7cfb6" stroke-width="3" opacity=".6"/><path d="M520 240 L860 420" stroke="#d7cfb6" stroke-width="3" opacity=".6"/>
+    <g class="posts" fill="#11171a"></g>
+    <rect width="960" height="420" fill="url(#vg)"/>
+    <g font-family="Saira Semi Condensed,sans-serif" fill="#4ee3d2">
+     <g transform="translate(70 70)"><rect class="tbox" width="190" height="92" rx="12" fill="#06302d" fill-opacity=".55" stroke="#4ee3d2" stroke-opacity=".6"/>
+      <path class="arr" d="M30 70 V42 H58 V30 L80 50 L58 70 V58 H44 V70Z" fill="#4ee3d2"/>
+      <text class="dist" x="98" y="44" font-size="26" font-weight="700">300 m</text><text class="tlbl" x="98" y="70" font-size="16" fill="#bff6ef">Turn right</text></g>
+     <g transform="translate(720 60)"><rect width="170" height="104" rx="12" fill="#06302d" fill-opacity=".55" stroke="#4ee3d2" stroke-opacity=".6"/>
+      <text x="20" y="62" font-size="52" font-weight="700" class="spdv">42</text><text x="20" y="88" font-size="15" fill="#bff6ef">km/h</text>
+      <circle cx="132" cy="52" r="26" fill="#fff" stroke="#e8462a" stroke-width="7"/><text x="132" y="61" font-size="24" font-weight="700" fill="#111" text-anchor="middle">50</text></g>
+     <g transform="translate(395 40)" id="crash"><rect width="170" height="38" rx="19" fill="#06302d" fill-opacity=".55" stroke="#4ee3d2" stroke-opacity=".6"/><circle cx="22" cy="19" r="6" class="pulse"/><text x="38" y="25" font-size="16" fill="#bff6ef">Crash alert armed</text></g>
+     <g class="notif" transform="translate(640 300)"><rect width="250" height="64" rx="14" fill="#2b0f08" fill-opacity=".72" stroke="#ff7d45"/>
+      <text x="18" y="27" font-size="17" fill="#ffd3bf" font-weight="700">New message</text><text x="18" y="50" font-size="15" fill="#ffd3bf">"where are you? call me"</text>
+      <path class="strike" d="M10 58 L240 8" stroke="#ff7d45" stroke-width="4"/></g>
+    </g>
+   </svg>
+  </div>
+  <div class="ctrl">
+   <button id="mv" aria-pressed="true">Vehicle moving</button><button id="st" aria-pressed="false">Stopped</button>
+   <span class="status" id="hudnote" aria-live="polite"></span>
+  </div>
+ </div>
+</header>
+
+<div class="ride" aria-hidden="true"></div>
+<nav class="tabs" aria-label="Parts"><div class="scroll" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+
+<section class="part" id="observe" data-t="Observing the artifact">
+ <h2>Part 1: Observing the artifact</h2>
+ <div class="split">
+  <div>
+   <h3 style="margin-top:0">A. What is it?</h3>
+   <p>RideView is my design concept for a heads-up display (HUD) that clips onto a motorcycle or scooter rider's existing helmet. It shows turn-by-turn directions, speed warnings and crash alerts in the rider's line of sight, so they never have to look down at a phone. RideView has not been built or sold.</p>
+   <p>Because it attaches to helmets made by other companies, RideView sits between two sets of rules: helmet safety standards and consumer electronics rules. That position is why it needs a policy.</p>
+   <h3>B. Technologies that make it up</h3>
+   <p style="color:var(--mute);font-size:15px">Pick a part to find it on the helmet.</p>
+   <ul class="picks" id="techList"></ul>
+   <div class="detail" id="techDetail" aria-live="polite"></div>
+  </div>
+  <div class="fig">
+   <svg viewBox="0 0 600 470" role="img" aria-label="Side view of a helmet with the RideView module clipped on, its parts marked, and a phone linked by Bluetooth" id="helmet">
+    <defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4a55"/><stop offset="1" stop-color="#151b20"/></linearGradient></defs>
+    <ellipse cx="300" cy="400" rx="210" ry="18" fill="currentColor" opacity=".08"/>
+    <path d="M120 330 C95 210 170 85 310 80 C440 76 520 170 515 270 L512 330 C505 360 470 372 440 372 L410 372 L400 300 L300 300 L280 372 L170 372 C140 372 124 352 120 330Z" fill="url(#sh)"/>
+    <path d="M300 120 C390 110 470 160 500 230 L505 255 L330 255 C315 210 305 165 300 120Z" fill="#12313a" opacity=".9"/>
+    <path d="M310 128 C380 122 445 160 476 215" stroke="#7fd8e6" stroke-width="4" fill="none" opacity=".5"/>
+    <path d="M150 170 C200 110 260 95 300 95" stroke="#fff" stroke-width="5" fill="none" opacity=".18" stroke-linecap="round"/>
+    <g id="hp">
+     <g data-k="mount"><rect x="400" y="258" width="70" height="26" rx="8" fill="#55626c"/><rect x="408" y="284" width="14" height="40" rx="4" fill="#55626c"/></g>
+     <g data-k="esp"><rect x="418" y="262" width="30" height="18" rx="3" fill="#1a7f74"/><g stroke="#9ff" stroke-width="2"><path d="M422 258v4M430 258v4M438 258v4M446 258v4"/></g></g>
+     <g data-k="display"><path d="M462 230 L500 222 L504 252 L466 258Z" fill="#4ee3d2" opacity=".85"/></g>
+     <g data-k="sensors"><circle cx="210" cy="250" r="16" fill="#2b363e" stroke="#9aa6b0" stroke-width="2"/><path d="M200 250h20M210 240v20" stroke="#9aa6b0" stroke-width="2"/><circle cx="352" cy="96" r="8" fill="#ffd27a"/><rect x="250" y="330" width="22" height="12" rx="4" fill="#9aa6b0"/></g>
+     <g data-k="gps"><rect x="170" y="290" width="60" height="30" rx="6" fill="#2b363e" stroke="#9aa6b0" stroke-width="2"/><rect x="178" y="298" width="34" height="14" rx="2" fill="#4ee3d2"/><circle cx="214" cy="292" r="7" fill="#ff7d45"/></g>
+     <g data-k="ble"><path d="M480 300 q30 20 40 52 M492 290 q40 28 52 70" stroke="#4ee3d2" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/></g>
+     <g data-k="app"><rect x="520" y="360" width="56" height="96" rx="10" fill="#1b2329" stroke="#9aa6b0" stroke-width="2"/><rect x="528" y="372" width="40" height="66" rx="4" fill="#1d5f58"/><path d="M536 420 L548 392 L560 410" stroke="#4ee3d2" stroke-width="4" fill="none"/></g>
+    </g>
+    <g id="ring" fill="none" stroke="#ff7d45" stroke-width="4"></g>
+    <g class="lbl" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="currentColor">
+     <text x="470" y="200">Display</text><text x="380" y="345" text-anchor="end">ESP32 + mount</text><text x="120" y="230" text-anchor="end">IMU</text><text x="168" y="345">GPS, battery</text><text x="364" y="84">Light sensor</text><text x="512" y="470" text-anchor="end">Phone app</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <h3>Related artifacts</h3>
+ <p>The closest real product is the Tilsberk Head-Up Display from the German company Digades. It is a wireless display that attaches to a motorcycle or scooter helmet and runs on Sygic's Mobile SDK, almost the same design as RideView. BMW's ConnectedRide Smartglasses and car windshield HUDs use the same idea of putting digital information over the real world.</p>
+</section>
+
+<section class="part" id="politics" data-t="Current politics" hidden>
+ <h2>Part 2: Current politics</h2>
+ <div class="split">
+  <div>
+   <h3 style="margin-top:0">A. Stakeholders</h3>
+   <p>Seven groups have a stake in how helmet HUDs are made and used. Pick one to see what it gains or risks.</p>
+   <div class="detail" id="shDetail" aria-live="polite"></div>
+  </div>
+  <div class="orbit" id="orbit"><svg aria-hidden="true" id="orbitLines"></svg><div class="core">RideView<br>and helmet HUDs</div></div>
+ </div>
+ <h3>B. Structure of governance</h3>
+ <p>No single rule governs RideView. It falls between several systems, and none was designed for a helmet display.</p>
+ <div class="gov">
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 30C8 16 16 8 26 8s16 8 16 18v6H26l-4 6H10z"/><path d="M26 18h14"/></svg>
+   <h4>Helmet safety</h4><p>NHTSA does not certify equipment; manufacturers certify their own products, and FMVSS No. 218 covers new helmets, not add-ons. A rider who attaches an aftermarket device is not breaking federal rules. Washington requires a DOT-certified helmet, but no one tests that helmet with a HUD attached.</p></div>
+  <div><svg viewBox="0 0 48 48" fill="currentColor"><g id="st5"><path d="M24 4l1.6 3.4 3.7.4-2.7 2.5.7 3.7L24 12.2l-3.3 1.8.7-3.7-2.7-2.5 3.7-.4z"/></g><use href="#st5" transform="rotate(72 24 24)"/><use href="#st5" transform="rotate(144 24 24)"/><use href="#st5" transform="rotate(216 24 24)"/><use href="#st5" transform="rotate(288 24 24)"/></svg>
+   <h4>Europe is different</h4><p>Under UN Regulation 22.06, accessories must be approved as a specific or a universal accessory. The helmet communication industry lobbied the UN working party to create the aftermarket route.</p></div>
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg>
+   <h4>Distraction</h4><p>No law limits what a HUD can show, so companies decide. BMW tells buyers they alone are responsible for using its smartglasses legally.</p></div>
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0116 0v6"/><circle cx="24" cy="32" r="3" fill="currentColor"/></svg>
+   <h4>Privacy</h4><p>The U.S. has no comprehensive privacy law. The FTC acts after harm occurs; its first ban on using and selling sensitive location data came in January 2024.</p></div>
+ </div>
+</section>
+
+<section class="part" id="future" data-t="Looking ahead" hidden>
+ <h2>Part 3: Looking ahead</h2>
+ <p>Helmet HUDs are at the stage where they are still easy to shape, and four drivers will decide how.</p>
+ <div class="stats">
+  <div><b>6,228</b><span>motorcyclists killed in the U.S. in 2024</span></div>
+  <div><b>16%</b><span>of all traffic deaths that year</span></div>
+  <div><b>45%</b><span>fewer dangerously long glances with a helmet HUD than a smartphone, in one simulator study</span></div>
+ </div>
+ <h3>Drivers</h3>
+ <div class="gov">
+  <div><h4>Technological</h4><p>In one simulator study, a helmet HUD cut dangerously long glances by 45 percent compared with a smartphone, but other research warns about divided attention. The evidence supports simple displays.</p></div>
+  <div><h4>Legal</h4><p>Europe moves first. Most of the EU Cyber Resilience Act applies from 11 December 2027. The U.S. relies on a patchwork of state privacy laws.</p></div>
+  <div><h4>Social</h4><p>6,228 motorcyclists were killed in 2024, 16% of all traffic deaths, yet many riders resist safety rules.</p></div>
+  <div><h4>Economic</h4><p>Large firms can afford testing and compliance; a startup like RideView likely cannot.</p></div>
+ </div>
+ <h3>Cone of plausibility</h3>
+ <div class="split">
+  <div class="fig conefig"><svg id="cone" role="img" aria-label="A cone widening from today toward three futures: plausible better at top, probable in the middle, plausible worse at the bottom"></svg></div>
+  <div>
+   <ul class="picks" id="futList"></ul>
+   <div class="detail" id="futDetail" aria-live="polite"></div>
+  </div>
+ </div>
+ <h3>Why now</h3>
+ <div class="split">
+  <div><p>The <b>Collingridge dilemma</b> says a technology is easiest to shape early, before it is widespread and its effects are locked in. Helmet HUDs are at that stage now, so this is the time to set rules.</p></div>
+  <div><div class="count" id="cra"></div><p style="color:var(--mute)">until most of the EU Cyber Resilience Act applies (11 December 2027)</p></div>
+ </div>
+</section>
+
+<section class="part" id="policy" data-t="The policy" hidden>
+ <h2>Part 4: The policy</h2>
+ <h3 style="margin-top:0">A. The policy: Safe Heads-Up Riding</h3>
+ <p style="font-size:19px">Helmet HUDs should be <b>allowed, but only if they are limited, tested and private</b>:</p>
+ <ol class="rules">
+  <li><svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="10" fill="var(--hud)" opacity=".18"/><path d="M14 40V28h12v-6l10 10-10 10v-6h-6v4z" fill="var(--hud)"/><path d="M44 22l10 10M54 22L44 32" stroke="var(--sig)" stroke-width="4" stroke-linecap="round"/></svg>
+   <div><h4>Show only what riding needs.</h4><p>While the vehicle is moving, a HUD may display navigation, speed, the speed limit and safety alerts. Texts, notifications, video and social media are prohibited. Try it with the Moving and Stopped buttons on the visor at the top.</p></div></li>
+  <li><svg viewBox="0 0 64 64"><path d="M8 40C8 22 18 10 32 10s24 12 24 26v6H34l-6 8H12z" fill="var(--hud)" opacity=".25"/><rect x="36" y="34" width="18" height="10" rx="3" fill="var(--hud)"/><path d="M40 52l6 6 12-14" stroke="var(--sig)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+   <div><h4>Test the helmet and the device together.</h4><p>NHTSA should expand FMVSS No. 218 to cover attachments sold for helmets, with a "universal accessory" test like Europe's, so a HUD can be certified without approval from every helmet maker.</p></div></li>
+  <li><svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="6" fill="var(--hud)" opacity=".25"/><path d="M32 18c-6 0-10 4-10 10 0 7 10 16 10 16s10-9 10-16c0-6-4-10-10-10z" fill="var(--hud)"/><circle cx="32" cy="28" r="4" fill="var(--panel)"/><path d="M8 50h48" stroke="var(--sig)" stroke-width="4"/></svg>
+   <div><h4>Keep ride data with the rider.</h4><p>Location and crash data stay on the rider's phone by default, cannot be sold, and are shared with insurers only if the rider opts in. Crash alerts must work without creating an account.</p></div></li>
+ </ol>
+ <h3>B. Living with the policy</h3>
+ <div id="living"></div>
+ <p class="close" style="margin-top:26px">The policy raises costs and will not catch every device. It still targets the real risks of distraction, untested helmets and data misuse, without banning a technology that can make riding safer.</p>
+</section>
+
+<div class="pager"><button id="prev">Previous part</button><button id="next">Next part</button></div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" style="color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px">RideView is a design concept. The bibliography is submitted as an accompanying document.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s);
+/* Hero HUD: rule 1 */
+let moving=true;const hero=$('.visor svg'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const paint=(svg,ph,sh)=>{let l='',q='';for(let k=0;k<8;k++){const t=((k/8)+ph)%1,p=t*t,y=240+180*p,w=3+22*p,h=3+40*p;l+=`<rect x="${480-w/2}" y="${y}" width="${w}" height="${Math.min(h,420-y)}"/>`;
+ for(const sd of[-1,1]){const x=480+sd*(50+560*p),ht=12+150*p;q+=`<rect x="${x-1-4*p}" y="${y-ht}" width="${2+8*p}" height="${ht}"/><circle cx="${x}" cy="${y-ht}" r="${4+42*p}"/>`}}
+ svg.querySelector('.lane').innerHTML=l;svg.querySelector('.posts').innerHTML=q;svg.querySelector('.hills').setAttribute('transform',`translate(${sh%200} 0)`)};
+let hph=.3,hsh=0,hl=performance.now();const hloop=now=>{const dt=Math.min(50,now-hl);hl=now;if(moving&&!calm.matches){hph=(hph+dt/900)%1;hsh-=dt*.004}paint(hero,hph,hsh);requestAnimationFrame(hloop)};requestAnimationFrame(hloop);
+const hud=()=>{$('#mv').setAttribute('aria-pressed',moving);$('#st').setAttribute('aria-pressed',!moving);
+ hero.querySelector('.strike').style.display=moving?'':'none';hero.querySelector('.notif').style.opacity=moving?.45:1;hero.querySelector('.spdv').textContent=moving?'42':'0';
+ $('#hudnote').textContent=moving?'Moving: navigation, speed, limit and safety alerts only. The message is held back.':'Stopped: the held message can now be shown.'};
+$('#mv').onclick=()=>{moving=true;hud()};$('#st').onclick=()=>{moving=false;hud()};hud();
+
+/* Part 1 tech */
+const tech=[
+ ['esp','ESP32 microcontroller','The device\'s "brain," controlling what the display shows.',[433,271,26]],
+ ['display','Display','A display, its type still to be chosen, placed in the rider\'s field of view.',[483,240,30]],
+ ['sensors','Sensors','An IMU (accelerometer and gyroscope) for crash detection, an ambient light sensor that adjusts brightness, and a wear sensor that detects when the helmet is on.',[210,250,30]],
+ ['ble','Bluetooth Low Energy','The low-power link to the rider\'s phone.',[510,325,40]],
+ ['app','Phone app and navigation SDK','Google Maps or Mapbox supplies routes and speed limits.',[548,408,52]],
+ ['gps','GPS, battery and mount','Location tracking, power, and the clip that holds it on the helmet.',[200,305,40]]];
+$('#techList').innerHTML=tech.map((t,i)=>`<li><button data-i="${i}" aria-pressed="false">${t[1]}</button></li>`).join('');
+const pickTech=i=>{const t=tech[i];document.querySelectorAll('#techList button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+ $('#techDetail').innerHTML=`<p><b>${t[1]}:</b> ${t[2]}</p>`;
+ const [x,y,r]=t[3];let extra='';if(t[0]=='sensors')extra='<circle cx="352" cy="96" r="18"/><circle cx="261" cy="336" r="20"/>';if(t[0]=='gps')extra='<circle cx="435" cy="290" r="44"/>';
+ $('#ring').innerHTML=`<circle cx="${x}" cy="${y}" r="${r}" class="pulse"/>${extra}`;};
+$('#techList').onclick=e=>{const b=e.target.closest('button');if(b)pickTech(+b.dataset.i)};pickTech(0);
+
+/* Part 2 stakeholders */
+const sh=[
+ ['Riders','gain convenience but carry the risks: distraction, weaker helmet protection, and data collection.'],
+ ['Other road users','are affected by a distracted rider but have no say in how HUDs are designed.'],
+ ['HUD makers','(RideView, Tilsberk, BMW) want flexible rules. Startups cannot afford compliance the way large firms can.'],
+ ['Helmet makers','want control over what attaches to their helmets. Some partner instead: Schuberth offered the NUVIZ HUD with its own helmet mount.'],
+ ['Platforms','(navigation SDKs, phone operating systems, app stores) set private rules through their terms of service.'],
+ ['Regulators','NHTSA (helmet safety), the FTC (privacy), the FCC (wireless devices), and state lawmakers and police.'],
+ ['Insurers and data buyers','profit from ride and location data. Usage-based insurance already prices policies on where, when and how people drive.']];
+const pos=sh.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/sh.length;return[50+36*Math.cos(a),50+38*Math.sin(a)]});
+$('#orbit').insertAdjacentHTML('beforeend',sh.map((s,i)=>`<button data-i="${i}" aria-pressed="false" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${s[0]}</button>`).join(''));
+$('#orbitLines').setAttribute('viewBox','0 0 100 100');$('#orbitLines').setAttribute('preserveAspectRatio','none');
+const drawOrbit=k=>{$('#orbitLines').innerHTML=pos.map((p,i)=>`<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}" stroke="${i==k?'var(--sig)':'var(--line)'}" stroke-width="${i==k?.8:.4}" vector-effect="non-scaling-stroke" style="stroke-width:${i==k?3:1.5}px"/>`).join('')};
+const pickSh=i=>{document.querySelectorAll('#orbit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));drawOrbit(i);
+ $('#shDetail').innerHTML=`<p><b>${sh[i][0]}</b> ${sh[i][1]}</p>`};
+$('#orbit').onclick=e=>{const b=e.target.closest('button');if(b)pickSh(+b.dataset.i)};pickSh(0);
+
+/* Part 3 cone */
+const fut=[['Plausible better','Testing leads to standards that allow safe devices. New South Wales changed its policy after testing to allow properly attached aftermarket helmet devices.','var(--hud)'],
+ ['Probable','Little U.S. action. Companies keep governing themselves, and European rules shape products sold worldwide.','currentColor'],
+ ['Plausible worse','HUDs spread with no limits, crashes follow, and lawmakers react with a blanket ban.','var(--sig)']];
+let fk=1;const cone=$('#cone');
+const drawCone=()=>{const W=cone.clientWidth,H=cone.clientHeight,x0=30,x1=W-20,m=H/2,sp=H/2-28,small=W<420;
+ cone.innerHTML=`<path d="M${x0} ${m-6} L${x1} ${m-sp} L${x1} ${m+sp} L${x0} ${m+6}Z" fill="var(--hud)" opacity=".1"/>
+ <path d="M${x0} ${m-6} L${x1} ${m-sp} M${x0} ${m+6} L${x1} ${m+sp}" stroke="var(--line)" stroke-width="2"/>
+ <circle cx="${x0}" cy="${m}" r="8" fill="currentColor"/><text x="${x0}" y="${m+32}" font-size="14" fill="currentColor" font-family="Inter">Today</text>`+
+ fut.map((f,i)=>{const y=m+(i-1)*sp*.7,on=i==fk;return `<path d="M${x0} ${m} C${x0+(x1-x0)*.5} ${m}, ${x0+(x1-x0)*.5} ${y}, ${x1-14} ${y}" stroke="${f[2]}" stroke-width="${on?5:2}" fill="none" ${i==1?'':''} opacity="${on?1:.45}"/>
+ <circle cx="${x1-14}" cy="${y}" r="${on?11:7}" fill="${f[2]}"/>${small?'':`<text x="${x1-32}" y="${y-16}" text-anchor="end" font-size="15" font-weight="600" fill="currentColor" font-family="Inter">${f[0]}</text>`}`}).join('')};
+const ro=new ResizeObserver(drawCone);ro.observe(cone);
+$('#futList').innerHTML=fut.map((f,i)=>`<li><button data-i="${i}">${f[0]}</button></li>`).join('');
+const pickFut=i=>{fk=i;document.querySelectorAll('#futList button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#futDetail').innerHTML=`<p><b>${fut[i][0]}:</b> ${fut[i][1]}</p>`;$('#futDetail').style.borderColor=i==2?'var(--sig)':'var(--hud)';drawCone()};
+$('#futList').onclick=e=>{const b=e.target.closest('button');if(b)pickFut(+b.dataset.i)};pickFut(1);
+const now=new Date(),cra=new Date(2027,11,11),d=Math.ceil((cra-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$('#cra').textContent=d>0?`${d.toLocaleString()} days`:'Now in force';
+
+/* Part 4 living */
+const liv=[['Startups like RideView','face testing costs. A shared universal test and lower fees for small companies keep the market open, so the rule does not only protect BMW-sized firms.'],
+ ['Helmet makers','may resist losing control. The universal-accessory route stops them from blocking competitors while still requiring safety testing.'],
+ ['Enforcement','is hard because police cannot see what a display shows. The rule is enforced mainly at the point of sale, through certification and FTC action, not traffic stops. Devices bought online from overseas will still slip through.'],
+ ['Riders','may see limits as overreach, as with helmet laws. The policy bans no device, only distracting features, which makes it easier to accept.'],
+ ['Insurers and data buyers','lose easy access to ride data and are likely to lobby against rule 3.'],
+ ['Regulators','NHTSA moves slowly and has always relied on self-certification. Washington State could adopt the display and data rules first, as states have done with privacy.']];
+$('#living').innerHTML=liv.map((l,i)=>`<details${i==0?' open':''}><summary>${l[0]}</summary><p><b>${l[0]}</b> ${l[1]}</p></details>`).join('');
+
+/* Routing */
+const parts=[...document.querySelectorAll('.part')];
+$('#tabs').innerHTML=parts.map(p=>`<a href="#${p.id}">${p.dataset.t}</a>`).join('');
+let cur=0;
+const show=(i,scroll)=>{cur=Math.max(0,Math.min(parts.length-1,i));parts.forEach((p,j)=>p.hidden=j!=cur);
+ document.querySelectorAll('#tabs a').forEach((a,j)=>{a.toggleAttribute('aria-current',j==cur);if(j==cur)a.setAttribute('aria-current','page')});
+ $('#prev').disabled=cur==0;$('#next').disabled=cur==parts.length-1;$('#prev').style.visibility=cur==0?'hidden':'';$('#next').style.visibility=cur==parts.length-1?'hidden':'';
+ $('#prev').textContent=cur>0?'Back to '+parts[cur-1].dataset.t:'';$('#next').textContent=cur<parts.length-1?'Next: '+parts[cur+1].dataset.t:'';
+ if(parts[cur].id=='future')drawCone();if(scroll)toTop('smooth')};
+const toTop=b=>{const y=document.querySelector('main').getBoundingClientRect().top+scrollY-50;if(scrollY>y||b=='auto')scrollTo({top:Math.max(0,y),behavior:b})};
+const rideEl=$('.ride');let busy=false,first=true;
+const ride=i=>{if(busy||calm.matches||!rideEl.animate){show(i,true);return}busy=true;const d=i>cur?1:-1;
+ const c=hero.cloneNode(true),W=innerWidth,H=innerHeight,wide=W/H>2.2;c.setAttribute('preserveAspectRatio',wide?'xMidYMid slice':'xMidYMid meet');
+ c.querySelector('.strike').style.display='';c.querySelector('.notif').style.opacity=.45;
+ c.querySelector('.tlbl').textContent=(d>0?'Next: ':'Back: ')+parts[i].dataset.t;c.querySelector('.tbox').setAttribute('width',Math.max(190,110+parts[i].dataset.t.length*8.4));
+ if(d<0)c.querySelector('.arr').setAttribute('transform','translate(110 0) scale(-1 1)');
+ rideEl.replaceChildren(c);rideEl.style.visibility='visible';
+ const v=$('.visor').getBoundingClientRect(),cw=wide?Math.max(W,H*960/420):Math.min(W,H*960/420),on=v.bottom>0&&v.top<H;
+ const t0f=on?`translate(${v.left+v.width/2-W/2}px,${v.top+v.height/2-H/2}px) scale(${v.width/cw})`:'scale(.5)';
+ const z=c.animate([{transform:t0f},{transform:'none'}],{duration:650,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+ const bg=rideEl.animate([{backgroundColor:'#05080a00'},{backgroundColor:'#05080a'}],{duration:500,fill:'forwards'});
+ const T=1800,t0=performance.now();let ph=hph,sh=hsh,last=t0,raf;
+ const tick=now=>{const e=now-t0,dt=now-last;last=now;const sp=Math.min(1,.4+e/900);ph=(ph+dt/700*sp)%1;sh-=dt*.006*d;paint(c,ph,sh);
+  const r=Math.max(0,Math.min(1,(e-450)/(T-450)));c.querySelector('.dist').textContent=Math.round(300*(1-r)/10)*10+' m';c.querySelector('.spdv').textContent=Math.round(30+18*sp+2*Math.sin(e/160));
+  if(e<T+500)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ setTimeout(()=>{show(i,false);toTop('auto');c.querySelector('.dist').textContent='Arrived';
+  const o=rideEl.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.15)'}],{duration:450,easing:'ease-in',fill:'forwards'});
+  o.onfinish=()=>{cancelAnimationFrame(raf);rideEl.style.visibility='hidden';rideEl.replaceChildren();z.cancel();bg.cancel();o.cancel();busy=false}},T)};
+const route=()=>{const i=parts.findIndex(p=>'#'+p.id==location.hash),k=i<0?0:i;if(first||k==cur){first=false;show(k,i>=0&&!first);return}ride(k)};
+window.addEventListener('hashchange',route);route();
+const go=i=>{location.hash=parts[Math.max(0,Math.min(parts.length-1,i))].id};
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+}
+</script>
+</body>
+</html>
